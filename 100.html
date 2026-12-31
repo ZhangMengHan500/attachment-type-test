@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>你是哪一种依恋型？｜100 题完整版</title>
+<meta name="description" content="100 题依恋类型完整版，覆盖更多关系场景，分别从依恋焦虑与依恋回避两个维度呈现结果。">
+<style>
+  :root{
+    --green:#2f6b3c; --red:#e04b5a; --ink:#2b2b2b; --sub:#777; --line:#eee;
+    --card-a:#eef7ee; --card-b:#fdf1e4; --card-c:#fbeef3; --card-d:#f6f0e6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#e9e9e9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+  .phone{max-width:420px;margin:0 auto;min-height:100vh;background:#fffdf9;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.08)}
+  .screen{display:none;min-height:100vh;animation:fade .28s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .pad{padding:0 22px}
+
+  .hero{background:linear-gradient(180deg,#fffaf0 0%,#fffdf9 100%);padding:34px 20px 18px;text-align:center;position:relative}
+  .hero h1{font-size:36px;line-height:1.22;color:var(--green);margin:0;letter-spacing:-1px;font-weight:800;text-shadow:0 1px 0 #fff}
+  .hero .sub{font-size:14px;color:#555;margin:12px 0 0}
+  .badge-line{display:inline-block;font-size:11px;color:var(--green);background:#eaf4ea;padding:3px 10px;border-radius:12px;margin-top:12px;font-weight:600}
+  .deco{position:absolute;font-size:18px;opacity:.7}
+  .d1{top:18px;right:16px}.d2{top:70px;left:12px}
+  .type-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 20px 14px}
+  .type-mini{border-radius:14px;padding:13px 12px;font-size:13px;line-height:1.5;border:1px solid rgba(0,0,0,.04)}
+  .type-mini .t{font-weight:700;display:block;margin-bottom:3px}
+  .type-mini .d{font-size:11px;color:#666}
+  .tm-a{background:var(--card-a)}.tm-b{background:var(--card-b)}.tm-c{background:var(--card-c)}.tm-d{background:var(--card-d)}
+  .tm-a .t{color:#4d7a58}.tm-b .t{color:#b07435}.tm-c .t{color:#b35d7c}.tm-d .t{color:#7b6a9c}
+  .info-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 20px 12px}
+  .info-head{display:flex;align-items:center;gap:12px}
+  .info-head .tt{font-size:17px;font-weight:700}
+  .chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .chip{background:#f4f4f2;color:#888;font-size:11px;padding:3px 9px;border-radius:6px}
+  .list-line{display:flex;align-items:center;gap:8px;padding:10px 2px;font-size:14px;border-bottom:1px solid #f6f6f4}
+  .list-line:last-child{border:none}
+  .ck{color:#e0a91f;font-weight:800}
+  .cta-wrap{padding:10px 20px 26px}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-ghost{background:#f4f2ee;color:#555}
+  .disclaimer{font-size:10px;color:#aaa;text-align:center;line-height:1.6;padding:0 24px 20px}
+
+  .q-top{padding:24px 22px 0}
+  .q-bar{height:6px;background:#f0eee9;border-radius:6px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--green);width:3%;border-radius:6px;transition:width .2s}
+  .q-count{font-size:12px;color:#999;margin-top:10px;display:flex;justify-content:space-between}
+  .q-title{font-size:20px;font-weight:700;line-height:1.5;margin:24px 22px 20px}
+  .q-hint{font-size:12px;color:#aaa;margin:-12px 22px 16px}
+  .opts{padding:0 22px}
+  .opt{width:100%;text-align:left;background:#fff;border:1.5px solid #eceae4;border-radius:12px;padding:13px 15px;margin-bottom:10px;font-size:14px;line-height:1.4;cursor:pointer;transition:.12s;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--green);background:#f1f8f1;font-weight:600}
+  .opt .k{width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#f2f0eb;color:#888;font-size:12px;flex:none}
+  .opt.sel .k{background:var(--green);color:#fff}
+  .q-nav{padding:12px 22px 30px;display:flex;justify-content:space-between}
+  .q-nav button{background:none;border:none;color:#999;font-size:13px;cursor:pointer;padding:6px 0}
+
+  .rep-head{background:linear-gradient(180deg,#fffaf0,#fffdf9);padding:30px 22px 18px;text-align:center}
+  .res-badge{display:inline-block;font-size:12px;color:var(--green);background:#eaf4ea;padding:4px 12px;border-radius:14px;font-weight:600}
+  .rep-type{font-size:30px;font-weight:800;margin:10px 0 4px}
+  .res-tag{font-size:14px;color:#777}
+  .res-donut{display:flex;justify-content:center;margin:12px 0 4px}
+  .dim-bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:12px;color:#666}
+  .dim-bar .track{flex:1;height:8px;background:#f0eee9;border-radius:6px;overflow:hidden}
+  .dim-bar .fill{height:100%;border-radius:6px}
+  .rep-sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 20px 12px;padding:16px 18px}
+  .rep-sec h3{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+  .rep-sec h3 span{width:4px;height:15px;border-radius:2px;background:var(--green);display:inline-block}
+  .rep-sec p{font-size:13.5px;line-height:1.8;color:#444;margin:0 0 8px}
+  .rep-sec p:last-child{margin-bottom:0}
+  .rep-sec ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:#444}
+  .poster-wrap{padding:20px;text-align:center}
+  #posterCanvas{width:100%;max-width:320px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;display:none;z-index:99;white-space:nowrap}
+  .toast.on{display:block}
+  .top-back{position:absolute;top:14px;left:16px;font-size:13px;color:#888;cursor:pointer;z-index:5}
+
+  .version-nav{margin:0 20px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .version-nav .vn-title{font-size:12px;color:#888;margin-bottom:9px}
+  .version-links{display:flex;gap:7px;flex-wrap:wrap}
+  .version-links a{flex:1;min-width:88px;text-align:center;text-decoration:none;color:#666;background:#f6f4f0;border-radius:9px;padding:8px 4px;font-size:12px;line-height:1.35}
+  .version-links a.active{background:var(--green);color:#fff;font-weight:700}
+  .scale-note{font-size:10px;color:#aaa;text-align:center;line-height:1.6;padding:0 24px 10px}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ========== 首页 ========== -->
+<div class="screen on" id="s-home">
+  <div class="hero">
+    <span class="deco d1">💗</span><span class="deco d2">☁️</span>
+    <h1>你是哪一种<br>依恋型？</h1>
+    <p class="sub">测一测你在亲密关系中的安全感来源</p>
+    <span class="badge-line">完整版 · 100 题 · 依恋二维模型 · 免费</span>
+  </div>
+  <div class="type-strip">
+    <div class="type-mini tm-a"><span class="t">焦虑型</span><span class="d">我容易担心<br>对方不够爱我</span></div>
+    <div class="type-mini tm-b"><span class="t">回避型</span><span class="d">我更需要<br>独立和空间</span></div>
+    <div class="type-mini tm-c"><span class="t">安全型</span><span class="d">我希望关系<br>稳定又自在</span></div>
+    <div class="type-mini tm-d"><span class="t">混乱型</span><span class="d">我常在靠近和<br>离开间犹豫</span></div>
+  </div>
+  <div class="info-card">
+    <div class="info-head">
+      <svg class="donut" width="86" height="86" viewBox="0 0 86 86">
+        <circle cx="43" cy="43" r="32" fill="none" stroke="#7fa88a" stroke-width="16" stroke-dasharray="50 151" transform="rotate(-90 43 43)"/>
+        <circle cx="43" cy="43" r="32" fill="none" stroke="#d99b5e" stroke-width="16" stroke-dasharray="50 151" stroke-dashoffset="-50" transform="rotate(-90 43 43)"/>
+        <circle cx="43" cy="43" r="32" fill="none" stroke="#d98aa8" stroke-width="16" stroke-dasharray="50 151" stroke-dashoffset="-100" transform="rotate(-90 43 43)"/>
+        <circle cx="43" cy="43" r="32" fill="none" stroke="#9b8ab5" stroke-width="16" stroke-dasharray="50 151" stroke-dashoffset="-150" transform="rotate(-90 43 43)"/>
+        <text x="43" y="46" text-anchor="middle" font-size="11" fill="#888">4 种依恋</text>
+      </svg>
+      <div><div class="tt">依恋类型完整版</div>
+        <div class="chips"><span class="chip">100 题</span><span class="chip">依恋二维模型</span><span class="chip">结果解析</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="list-line"><span class="ck">✔</span>依恋焦虑 × 依恋回避 双维度测算</div>
+    <div class="list-line"><span class="ck">✔</span>答完即出类型与完整解析，免费查看</div>
+  </div>
+  <div class="version-nav"><div class="vn-title">选择测试版本</div><div class="version-links"><a class="" href="./index.html">30 题<br>速测版</a><a class="" href="./59.html">59 题<br>精简版</a><a class="active" href="./100.html">100 题<br>完整版</a></div></div><div class="cta-wrap"><button class="btn btn-red" onclick="startQuiz()">开始测试 · 100 题约 10 分钟</button></div>
+  <p class="disclaimer">本测试是依恋主题的自测工具，不是经过临床验证的心理量表，仅供自我探索参考，不构成心理诊断或医疗建议。</p>
+</div>
+
+<!-- ========== 答题 ========== -->
+<div class="screen" id="s-quiz">
+  <div class="q-top">
+    <div class="q-bar"><i id="qBar"></i></div>
+    <div class="q-count"><span id="qCount">第 1 / 100 题</span><span id="qLeft">还剩 100 题</span></div>
+  </div>
+  <div class="q-title" id="qTitle"></div>
+  <div class="q-hint">请按你「在亲密关系中的真实感受」选择，不用想太久</div>
+  <div class="opts" id="qOpts"></div>
+  <div class="q-nav">
+    <button id="qPrev" onclick="prevQ()">‹ 上一题</button>
+    <button style="color:#ccc">选一项自动进入下一题</button>
+  </div>
+</div>
+
+<!-- ========== 结果（答完直接出） ========== -->
+<div class="screen" id="s-report">
+  <div class="top-back" onclick="go('s-home')">‹ 首页</div>
+  <div class="rep-head">
+    <span class="res-badge">你的依恋类型是</span>
+    <div class="rep-type" id="repType"></div>
+    <div class="res-tag" id="repTag"></div>
+    <div class="res-donut" id="repDonut"></div>
+    <div class="pad" id="dimBars" style="margin-top:6px"></div>
+  </div>
+  <div class="rep-sec"><h3><span></span>类型深度画像</h3><p id="rPortrait"></p></div>
+  <div class="rep-sec"><h3><span></span>在亲密关系中的表现</h3><ul id="rBehavior"></ul></div>
+  <div class="rep-sec"><h3><span></span>最容易踩的坑</h3><p id="rPitfall"></p></div>
+  <div class="rep-sec"><h3><span></span>给你的相处建议</h3><ul id="rAdvice"></ul></div>
+  <div class="rep-sec"><h3><span></span>给伴侣的一句话</h3><p id="rPartner"></p></div>
+  <div class="cta-wrap" style="display:flex;gap:10px">
+    <button class="btn btn-red" style="flex:1" onclick="makePoster()">生成分享海报</button>
+    <button class="btn btn-ghost" style="flex:1" onclick="go('s-home')">再测一次</button>
+  </div>
+  <p class="disclaimer">本报告仅供自我探索与娱乐参考，不构成心理诊断或医疗建议。</p>
+</div>
+
+<!-- ========== 海报 ========== -->
+<div class="screen" id="s-poster">
+  <div class="top-back" onclick="go('s-report')">‹ 返回</div>
+  <div class="poster-wrap">
+    <canvas id="posterCanvas" width="640" height="960"></canvas>
+    <p style="font-size:12px;color:#999;margin:14px 0">长按保存图片，分享给好友一起测一测</p>
+    <button class="btn btn-red" onclick="toast('可长按上方图片保存')">保存海报</button>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SCALE = ["完全不符合","比较不符合","一般 / 说不准","比较符合","完全符合"];
+const Q = [
+  {dim:"ANX",text:"我常担心对方会突然不再爱我、或离开我"},
+  {dim:"AVO",text:"我不喜欢和对方太黏，需要大量独处时间"},
+  {dim:"ANX",text:"对方没及时回消息时，我会忍不住反复胡思乱想"},
+  {dim:"AVO",text:"关系开始变亲近时，我会本能地想往后退"},
+  {dim:"ANX",text:"我需要不断确认对方是真心在意我的"},
+  {dim:"AVO",text:"我不太愿意向对方袒露脆弱或表达依赖"},
+  {dim:"ANX",text:"关系一稍微变冷淡，我心里就很不安"},
+  {dim:"AVO",text:"对方想深入聊感情时，我会想岔开话题"},
+  {dim:"ANX",text:"我总有点怕自己不够好、配不上对方"},
+  {dim:"AVO",text:"过度亲密会让我有压迫感、喘不过气"},
+  {dim:"ANX",text:"我常常担心对方其实已经在想离开"},
+  {dim:"AVO",text:"我更习惯自己消化情绪，不想麻烦对方"},
+  {dim:"ANX",text:"对方语气一变，我第一反应是「是不是我做错了什么」"},
+  {dim:"AVO",text:"被问「你到底在想什么」时，我会有点不耐烦"},
+  {dim:"ANX",text:"我很难真正相信对方说的「我会一直在」"},
+  {dim:"AVO",text:"我不喜欢对方介入我的私人空间与安排"},
+  {dim:"ANX",text:"我会反复回想对方说过的话，怕有言外之意"},
+  {dim:"AVO",text:"我很难完全信任、把心事全交给一个人"},
+  {dim:"ANX",text:"我渴望和喜欢的人几乎时刻保持紧密联系"},
+  {dim:"AVO",text:"关系稳定下来后，我反而会有点想逃"},
+  {dim:"ANX",text:"分开时我会频繁想确认对方的行踪和心意"},
+  {dim:"AVO",text:"我觉得「需要别人」是件不太自在的事"},
+  {dim:"ANX",text:"一点小事也容易让我觉得关系要出问题"},
+  {dim:"AVO",text:"对方表达强烈情绪时，我会想保持距离"},
+  {dim:"ANX",text:"我特别需要对方明确说出爱意，才觉得踏实"},
+  {dim:"AVO",text:"我更愿意讲道理解决问题，而不是聊感受"},
+  {dim:"ANX",text:"被对方忽略后，我的难受会持续很久"},
+  {dim:"AVO",text:"我不喜欢被期待随时回应、随叫随到"},
+  {dim:"ANX",text:"我常觉得自己在关系里付出更多、也更怕失去"},
+  {dim:"AVO",text:"我常觉得亲密关系里，我保留得比对方多"},
+  {dim:"ANX",text:"对方忙起来时，我会担心自己被放在次要位置"},
+  {dim:"AVO",text:"对方的期待会让我觉得要按照别人的要求生活"},
+  {dim:"ANX",text:"看到对方在社交平台上的动态，我会猜想关系是不是变了"},
+  {dim:"AVO",text:"我更喜欢把关系维持在轻松、不沉重的状态"},
+  {dim:"ANX",text:"对方少说一句喜欢，我心里就会失落很久"},
+  {dim:"AVO",text:"我不习惯把每天做了什么逐一汇报给对方"},
+  {dim:"ANX",text:"我害怕提出需求会让对方觉得我麻烦"},
+  {dim:"AVO",text:"被追问感受时，我会沉默或者随便说几句"},
+  {dim:"ANX",text:"我想知道自己在对方心里到底排第几位"},
+  {dim:"AVO",text:"遇到问题时，我倾向自己处理，不想麻烦对方"},
+  {dim:"ANX",text:"争吵后如果没有立刻和好，我会非常慌"},
+  {dim:"AVO",text:"对方过度的关心有时会让我烦躁"},
+  {dim:"ANX",text:"对方专注做别的事时，我会觉得自己被忽视"},
+  {dim:"AVO",text:"我不喜欢关系刚确定就被追问未来规划"},
+  {dim:"ANX",text:"我会留意对方说话语气的变化，判断感情有没有降温"},
+  {dim:"AVO",text:"我需要独处来恢复自己的状态"},
+  {dim:"ANX",text:"得到一次回应后，我很快又想再确认一次"},
+  {dim:"AVO",text:"身体或情感上的亲密太多时，我会想找借口离开"},
+  {dim:"ANX",text:"对方说需要空间时，我会先理解成他不想爱我了"},
+  {dim:"AVO",text:"我不太愿意让别人看到自己脆弱的一面"},
+  {dim:"ANX",text:"我容易把对方的沉默当成不好的信号"},
+  {dim:"AVO",text:"我需要较多不被打扰的个人时间"},
+  {dim:"ANX",text:"我需要反复听到承诺，心里才会踏实一点"},
+  {dim:"AVO",text:"对方频繁表达情绪时，我会想尽快结束话题"},
+  {dim:"ANX",text:"一段关系迟迟没有明确进展，我会焦虑"},
+  {dim:"AVO",text:"我更愿意谈具体事实，而不是反复讨论心情"},
+  {dim:"ANX",text:"我担心自己太黏人，最终会把对方推走"},
+  {dim:"AVO",text:"我不喜欢对方替我安排时间"},
+  {dim:"ANX",text:"对方和别人亲近时，我会忍不住比较"},
+  {dim:"AVO",text:"关系里的责任分工会让我觉得被束缚"},
+  {dim:"ANX",text:"我希望知道对方每天是不是也一样的想我"},
+  {dim:"AVO",text:"我很少主动说想念，也很少主动说需要对方"},
+  {dim:"ANX",text:"一段对话结束后，我会复盘自己有没有说错话"},
+  {dim:"AVO",text:"对方希望我随时在线时，我会抗拒"},
+  {dim:"ANX",text:"对方没有及时解释，我会往最坏的方向想"},
+  {dim:"AVO",text:"我不太喜欢共同账号或过度共享隐私"},
+  {dim:"ANX",text:"我希望对方主动把我放进未来的安排里"},
+  {dim:"AVO",text:"被追问关系定义时，我会含糊带过"},
+  {dim:"ANX",text:"关系顺利时，我也会暗暗担心好事不长久"},
+  {dim:"AVO",text:"我习惯把情绪藏起来，自己慢慢消化"},
+  {dim:"ANX",text:"对方情绪低落时，我会怀疑是不是因为我"},
+  {dim:"AVO",text:"对方过于依赖我时，我会感到有压力"},
+  {dim:"ANX",text:"我害怕先失去热情的人其实是我自己"},
+  {dim:"AVO",text:"我觉得亲密不应该占用太多个人空间"},
+  {dim:"ANX",text:"对方没有把我介绍给朋友，我会觉得失落"},
+  {dim:"AVO",text:"我更愿意短暂相处，而不是长时间黏在一起"},
+  {dim:"ANX",text:"没有收到期待中的回应时，我很难专心做别的事"},
+  {dim:"AVO",text:"冲突之后，我需要很久才愿意重新沟通"},
+  {dim:"ANX",text:"我常想知道对方是不是和我一样投入"},
+  {dim:"AVO",text:"我会用忙碌来减少面对面交流的时间"},
+  {dim:"ANX",text:"暂时联系不上对方时，我会坐立不安"},
+  {dim:"AVO",text:"别人越想深入了解我，我越想保留一些空间"},
+  {dim:"ANX",text:"我担心说出真实需求后，会显得自己不够好"},
+  {dim:"AVO",text:"我不喜欢被期待每天都要表达爱意"},
+  {dim:"ANX",text:"对方说话变得正式一些，我就担心关系在疏远"},
+  {dim:"AVO",text:"关系太稳定时，我会慢慢失去新鲜感"},
+  {dim:"ANX",text:"我会反复翻看聊天记录，给自己找一点安全感"},
+  {dim:"AVO",text:"我害怕做出承诺后会失去选择余地"},
+  {dim:"ANX",text:"我期待对方用具体行动证明在意我"},
+  {dim:"AVO",text:"我常觉得解释自己的感受是一件麻烦事"},
+  {dim:"ANX",text:"对方没猜中我的心情，我会觉得委屈"},
+  {dim:"AVO",text:"对方的关心如果不合时宜，反而会让我烦"},
+  {dim:"ANX",text:"我对关系里的不确定性很难放下"},
+  {dim:"AVO",text:"我愿意帮对方解决问题，但不愿承担太多情感照料"},
+  {dim:"ANX",text:"我担心对方的答应只是出于礼貌"},
+  {dim:"AVO",text:"别人靠得太近时，我会本能地留出距离"},
+  {dim:"ANX",text:"对方晚归或迟复时，我会忍不住脑补各种情况"},
+  {dim:"AVO",text:"我不喜欢别人根据关系身份来要求我"},
+  {dim:"ANX",text:"在关系里，我常常等着对方先表态"},
+  {dim:"AVO",text:"比起说出去，我更习惯在心里把事情消化掉"}
+];
+const TYPES = {
+  SEC:{name:"安全型依恋",tag:"稳定自在 · 能爱也能独处",color:"#4d7a58",
+     portrait:"安全型的人对亲密和独立都自在，能把爱当成滋养而非唯一的救生圈。你表达需求直接、承接情绪稳定、冲突后愿意修复，也尊重彼此边界。这不代表你从不安，而是你有能力在波动里回到平衡，并帮关系一起回到正轨。",
+     behavior:["能自然说「我想你」，也能说「我今天想自己待着」","有矛盾倾向直接谈，不冷战也不翻旧账","相信对方，不靠反复试探确认爱","乐于共享，也乐见对方拥有自己的世界"],
+     pitfall:"别把「安全」当成理所当然：稳定的关系需要持续的小投入。也别用自己的节奏去要求焦虑型或回避型伴侣，理解差异比「我没错」更能让关系长久。",
+     advice:["继续保持「说清楚 + 不翻旧账」的沟通习惯","当伴侣不安或退缩时，先接住情绪再讲道理","定期给关系留一点共同的新体验","把这份稳定感，也用来照亮自己的独处时光"],
+     partner:"我在，也不用你时时证明什么。我们可以慢慢来，什么都能聊。"},
+  ANX:{name:"焦虑型依恋",tag:"渴望亲密 · 害怕被抛弃",color:"#b07435",
+     portrait:"焦虑型的人把亲密关系当成安全感的主要来源。你敏锐、体贴、愿意付出，能很快读懂对方情绪的变化；但内心常有一个「我不够好、随时可能被放下」的隐忧，于是会用反复确认、试探、黏着来缓解不安。这份用力，有时反而把对方推远，形成「越怕失去→越抓紧→越累」的循环。",
+     behavior:["对语气、回复速度、态度变化高度敏感","容易过度解读细节，脑补最坏结果","冲突时急着当天解决，怕冷战、怕悬着","付出多、期待被同等回应，落空时委屈"],
+     pitfall:"最容易把「焦虑」误当成「爱得太深」，用追问和试探换取确定感，却让关系背上压力。真正的安全，不是靠对方每一次秒回堆出来的，而是你能慢慢相信：即使此刻安静，爱也还在。",
+     advice:["情绪上头时先给自己 20 分钟，别立刻发消息","把「你是不是不爱你了」换成「我有点不安，想抱抱」","保留自己的兴趣和社交，别把全部重心压在关系上","和对方约定一个「报备节奏」，用确定感替代猜测"],
+     partner:"我不是想控制你，只是偶尔会怕。给我一句明确的回应，我就能安心很久。"},
+  AVO:{name:"回避型依恋",tag:"重视独立 · 亲近时想退",color:"#b35d7c",
+     portrait:"回避型的人把「不依赖、不被侵入」当作安全感的来源。你自洽、克制、边界清晰，独处时状态很好；但当关系升温、对方开始期待更深的情感卷入时，会感到压力，转而用忙、冷、讲道理或挑毛病来制造空间。你并非冷漠，只是很早就学会了「靠自己最安全」。",
+     behavior:["被问「你到底在想什么」时容易烦躁或沉默","关系一变亲密就想找理由独处","更愿意解决问题，不太擅长表达感受","不喜欢被查岗、被规划，反感「应该」"],
+     pitfall:"最容易把「退开」当成对关系的保护，却让伴侣读成「你不在乎」。回避和冷漠只差一层纸：不说、不解释，对方就只能自己脑补。偶尔主动靠近一点点，比你想的更珍贵。",
+     advice:["想退开时，试着说一句「我需要点空间，晚点聊」而非直接消失","每天给伴侣一个小小的情感回应，不用多，但要稳定","练习说出「我有点不舒服」，而不是憋着或转身","告诉对方你的靠近节奏，让边界可预期"],
+     partner:"我不是不在乎，只是需要慢一点。别追太紧，给我空间，我会自己回来。"},
+  FEA:{name:"混乱型依恋",tag:"想靠近 · 又怕靠太近",color:"#7b6a9c",
+     portrait:"混乱（恐惧）型依恋同时带着焦虑与回避的两面：渴望被爱、害怕被弃，可一旦真的靠近又会被淹没或受伤的旧记忆触发，于是靠近—后退—再靠近，循环往复。你往往对关系投入极深，也最容易被自己「忽冷忽热」的反应困住，事后又自责。这份矛盾不是性格缺陷，而是过往经历留下的保护机制。",
+     behavior:["关系变好时反而莫名不安、想挑刺或撤退","既怕对方走，又怕对方靠太近","情绪起伏大，事后常后悔自己的反应","很难稳定地相信「我是值得被好好对待的」"],
+     pitfall:"最消耗的是把「自我保护」误当成「关系不能要」。忽近忽远会让人疲惫，但它的底色是害怕，不是不爱你。认出「我又在两套声音之间切换了」，就已经拿回了一点主动权。",
+     advice:["给自己的反应贴标签：「这是旧记忆，不是当下」","和伴侣提前说好「我偶尔会需要缓一缓，不是不爱」","把靠近和退开的节奏放慢、说出口，别靠突然消失","如果拉扯长期困扰你，考虑找专业心理咨询陪伴"],
+     partner:"我有时靠近有时后退，不是忽冷忽热。稳稳地在，对我慢一点，我就敢多留一会儿。"}
+};
+
+let qi=0, ans=new Array(Q.length).fill(null), SC=null;
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+function startQuiz(){qi=0;ans=new Array(Q.length).fill(null);go('s-quiz');renderQ()}
+function renderQ(){
+  $('qBar').style.width=((qi+1)/Q.length*100)+'%';
+  $('qCount').textContent=`第 ${qi+1} / ${Q.length} 题`;
+  $('qLeft').textContent=`还剩 ${Q.length-qi} 题`;
+  $('qTitle').textContent=Q[qi].text;
+  $('qPrev').style.visibility=qi===0?'hidden':'visible';
+  $('qOpts').innerHTML=SCALE.map((s,i)=>`<button class="opt ${ans[qi]===i+1?'sel':''}" onclick="pick(${i+1})"><span class="k">${i+1}</span>${s}</button>`).join('');
+}
+function pick(v){
+  ans[qi]=v;
+  document.querySelectorAll('.opt').forEach((o,i)=>o.classList.toggle('sel',i+1===v));
+  setTimeout(()=>{if(qi<Q.length-1){qi++;renderQ()}else{showResult()}},200);
+}
+function prevQ(){if(qi>0){qi--;renderQ()}}
+
+function calcScores(){
+  let anx=0,avo=0,anxCount=0,avoCount=0;
+  Q.forEach((q,i)=>{
+    const v=ans[i]||3;
+    if(q.dim==='ANX'){anx+=v;anxCount++}else{avo+=v;avoCount++}
+  });
+  const anxN=anxCount?(anx-anxCount)/(anxCount*4):0;
+  const avoN=avoCount?(avo-avoCount)/(avoCount*4):0;
+  const w={SEC:(1-anxN)*(1-avoN),ANX:anxN*(1-avoN),AVO:(1-anxN)*avoN,FEA:anxN*avoN};
+  const key=Object.keys(w).reduce((a,b)=>w[b]>w[a]?b:a,'SEC');
+  return {anx,avo,anxN,avoN,anxCount,avoCount,w,key};
+}
+function donutSVG(w){
+  const order=['ANX','AVO','SEC','FEA'],cols={ANX:'#d99b5e',AVO:'#d98aa8',SEC:'#7fa88a',FEA:'#9b8ab5'};
+  const total=order.reduce((s,k)=>s+w[k],0)||1;
+  let off=0,parts='';
+  order.forEach(k=>{const len=w[k]/total*201;parts+=`<circle cx="50" cy="50" r="32" fill="none" stroke="${cols[k]}" stroke-width="16" stroke-dasharray="${len} 201" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=len});
+  return `<svg width="120" height="120" viewBox="0 0 100 100">${parts}<text x="50" y="53" text-anchor="middle" font-size="11" fill="#888">${TYPES[SC.key].name.slice(0,2)}</text></svg>`;
+}
+function showResult(){
+  SC=calcScores();
+  const t=TYPES[SC.key];
+  $('repType').textContent=t.name;$('repType').style.color=t.color;$('repTag').textContent=t.tag;
+  $('repDonut').innerHTML=donutSVG(SC.w);
+  $('dimBars').innerHTML=`
+    <div class="dim-bar"><span style="width:64px">依恋焦虑</span><div class="track"><div class="fill" style="width:${Math.round(SC.anxN*100)}%;background:#d99b5e"></div></div><span>${SC.anx}/250</span></div>
+    <div class="dim-bar"><span style="width:64px">依恋回避</span><div class="track"><div class="fill" style="width:${Math.round(SC.avoN*100)}%;background:#d98aa8"></div></div><span>${SC.avo}/250</span></div>`;
+  $('rPortrait').textContent=t.portrait;
+  $('rBehavior').innerHTML=t.behavior.map(x=>`<li>${x}</li>`).join('');
+  $('rPitfall').textContent=t.pitfall;
+  $('rAdvice').innerHTML=t.advice.map(x=>`<li>${x}</li>`).join('');
+  $('rPartner').textContent='「'+t.partner+'」';
+  go('s-report');
+}
+function makePoster(){
+  const c=$('posterCanvas'),x=c.getContext('2d'),t=TYPES[SC.key];
+  x.fillStyle='#fffaf0';x.fillRect(0,0,640,960);
+  x.fillStyle=t.color;x.fillRect(0,0,640,14);
+  x.fillStyle='#2f6b3c';x.font='bold 54px "PingFang SC","Microsoft YaHei",sans-serif';x.textAlign='center';
+  x.fillText('你是哪一种依恋型？',320,120);
+  x.fillStyle='#666';x.font='24px sans-serif';x.fillText('100 题 完整版 · 依恋二维模型',320,165);
+  x.fillStyle='#fff';x.strokeStyle=t.color;x.lineWidth=4;
+  x.beginPath();x.arc(320,380,130,0,Math.PI*2);x.fill();x.stroke();
+  x.fillStyle=t.color;x.font='bold 52px sans-serif';x.fillText(t.name,320,375);
+  x.fillStyle='#888';x.font='24px sans-serif';x.fillText(t.tag,320,420);
+  x.fillStyle='#333';x.font='26px sans-serif';
+  const s=t.portrait.slice(0,60);let line='',y=590;
+  for(const ch of s){if(x.measureText(line+ch).width>520){x.fillText(line,320,y);line=ch;y+=42;}else line+=ch;}
+  if(line)x.fillText(line,320,y);
+  x.strokeStyle='#eee';x.beginPath();x.moveTo(60,760);x.lineTo(580,760);x.stroke();
+  x.fillStyle='#999';x.font='22px sans-serif';x.fillText('长按识别 · 测测你的依恋人格',320,820);
+  x.fillStyle='#e04b5a';x.fillRect(250,855,140,40);x.fillStyle='#fff';x.font='bold 22px sans-serif';x.fillText('扫码来测',320,882);
+  go('s-poster');
+}
+</script>
+</body>
+</html>
