@@ -74,10 +74,6 @@
   .rep-sec p{font-size:13.5px;line-height:1.8;color:#444;margin:0 0 8px}
   .rep-sec p:last-child{margin-bottom:0}
   .rep-sec ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8;color:#444}
-  .poster-wrap{padding:20px;text-align:center}
-  #posterCanvas{width:100%;max-width:320px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
-  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;display:none;z-index:99;white-space:nowrap}
-  .toast.on{display:block}
   .top-back{position:absolute;top:14px;left:16px;font-size:13px;color:#888;cursor:pointer;z-index:5}
 </style>
 </head>
@@ -150,25 +146,13 @@
   <div class="rep-sec"><h3><span></span>最容易踩的坑</h3><p id="rPitfall"></p></div>
   <div class="rep-sec"><h3><span></span>给你的相处建议</h3><ul id="rAdvice"></ul></div>
   <div class="rep-sec"><h3><span></span>给伴侣的一句话</h3><p id="rPartner"></p></div>
-  <div class="cta-wrap" style="display:flex;gap:10px">
-    <button class="btn btn-red" style="flex:1" onclick="makePoster()">生成分享海报</button>
-    <button class="btn btn-ghost" style="flex:1" onclick="go('s-home')">再测一次</button>
+  <div class="cta-wrap">
+    <button class="btn btn-red" onclick="go('s-home')">再测一次</button>
   </div>
   <p class="disclaimer">本报告仅供自我探索与娱乐参考，不构成心理诊断或医疗建议。</p>
 </div>
 
-<!-- ========== 海报 ========== -->
-<div class="screen" id="s-poster">
-  <div class="top-back" onclick="go('s-report')">‹ 返回</div>
-  <div class="poster-wrap">
-    <canvas id="posterCanvas" width="640" height="960"></canvas>
-    <p style="font-size:12px;color:#999;margin:14px 0">长按保存图片，分享给好友一起测一测</p>
-    <button class="btn btn-red" onclick="toast('可长按上方图片保存')">保存海报</button>
-  </div>
 </div>
-
-</div>
-<div class="toast" id="toast"></div>
 
 <script>
 const SCALE = ["完全不符合","比较不符合","一般 / 说不准","比较符合","完全符合"];
@@ -234,8 +218,6 @@ const TYPES = {
 let qi=0, ans=new Array(Q.length).fill(null), SC=null;
 const $=id=>document.getElementById(id);
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
-
 function startQuiz(){qi=0;ans=new Array(Q.length).fill(null);go('s-quiz');renderQ()}
 function renderQ(){
   $('qBar').style.width=((qi+1)/Q.length*100)+'%';
@@ -285,26 +267,6 @@ function showResult(){
   $('rAdvice').innerHTML=t.advice.map(x=>`<li>${x}</li>`).join('');
   $('rPartner').textContent='「'+t.partner+'」';
   go('s-report');
-}
-function makePoster(){
-  const c=$('posterCanvas'),x=c.getContext('2d'),t=TYPES[SC.key];
-  x.fillStyle='#fffaf0';x.fillRect(0,0,640,960);
-  x.fillStyle=t.color;x.fillRect(0,0,640,14);
-  x.fillStyle='#2f6b3c';x.font='bold 54px "PingFang SC","Microsoft YaHei",sans-serif';x.textAlign='center';
-  x.fillText('你是哪一种依恋型？',320,120);
-  x.fillStyle='#666';x.font='24px sans-serif';x.fillText('30 题 速测版 · 依恋二维模型',320,165);
-  x.fillStyle='#fff';x.strokeStyle=t.color;x.lineWidth=4;
-  x.beginPath();x.arc(320,380,130,0,Math.PI*2);x.fill();x.stroke();
-  x.fillStyle=t.color;x.font='bold 52px sans-serif';x.fillText(t.name,320,375);
-  x.fillStyle='#888';x.font='24px sans-serif';x.fillText(t.tag,320,420);
-  x.fillStyle='#333';x.font='26px sans-serif';
-  const s=t.portrait.slice(0,60);let line='',y=590;
-  for(const ch of s){if(x.measureText(line+ch).width>520){x.fillText(line,320,y);line=ch;y+=42;}else line+=ch;}
-  if(line)x.fillText(line,320,y);
-  x.strokeStyle='#eee';x.beginPath();x.moveTo(60,760);x.lineTo(580,760);x.stroke();
-  x.fillStyle='#999';x.font='22px sans-serif';x.fillText('长按识别 · 测测你的依恋人格',320,820);
-  x.fillStyle='#e04b5a';x.fillRect(250,855,140,40);x.fillStyle='#fff';x.font='bold 22px sans-serif';x.fillText('扫码来测',320,882);
-  go('s-poster');
 }
 </script>
 </body>
